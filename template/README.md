@@ -68,6 +68,14 @@ Push the repository yourself, then import it in Vercel or run `npx vercel`.
 
 There is no `vercel.json`. Vercel detects Next.js.
 
+## Agent skills
+
+`skills/` holds scaffolding skills for agents: `add-domain`, `add-table`,
+`add-route-handler`, `add-protected-route`, `add-upload-route`, and
+`create-skill` for writing new ones.
+`.cursor/skills`, `.claude/skills`, and `.agents/skills` are symlinks to it,
+so Cursor, Claude Code, and Codex read the same files. Edit `skills/` only.
+
 ## Agent git
 
 Cursor, Claude Code, and Codex are blocked from `git commit` and `git push`.

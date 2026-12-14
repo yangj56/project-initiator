@@ -29,6 +29,19 @@ allows it.
 - Keep `.env.sample` in sync with `src/env.ts`.
 - Do not `git commit` or `git push`. The user does that.
 
+## Skills
+
+Scaffolding skills live in [`../skills/`](../skills/). `.cursor/skills`,
+`.claude/skills`, and `.agents/skills` link to that folder. Edit `skills/`
+only.
+
+- `add-domain` — Zod input, queries, actions, repository, test
+- `add-table` — Drizzle table and repository wiring
+- `add-route-handler` — Zod-validated Route Handler
+- `add-protected-route` — `(private)/` page with server session checks
+- `add-upload-route` — validated uploads on `src/lib/storage`
+- `create-skill` — author a new skill in `skills/`
+
 ## Workflow
 
 - Smallest change that satisfies the request. No drive-by refactors.

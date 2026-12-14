@@ -7,7 +7,14 @@ import { fileURLToPath } from "node:url";
 
 import { createNextAppArgs, installLatestArgs, installPlan, runInherited, shadcnInitArgs } from "./create-next.mjs";
 import { mergePackage } from "./merge-package.mjs";
-import { appendDataGitignore, applyOverlay, patchNextConfig, patchTextFile, writeProjectDetails } from "./overlay.mjs";
+import {
+  appendDataGitignore,
+  applyOverlay,
+  linkAgentSkills,
+  patchNextConfig,
+  patchTextFile,
+  writeProjectDetails,
+} from "./overlay.mjs";
 import { promptOnTerminal, validateAppName } from "./prompt.mjs";
 
 export { validateAppName };
@@ -49,6 +56,7 @@ async function main() {
   let overlay;
   try {
     await applyOverlay(appDir, templateDir);
+    await linkAgentSkills(appDir);
     await patchTextFile(path.join(appDir, "next.config.ts"), patchNextConfig);
     await patchTextFile(path.join(appDir, ".gitignore"), appendDataGitignore);
     const basePackage = JSON.parse(await readFile(path.join(appDir, "package.json"), "utf8"));

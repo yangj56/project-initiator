@@ -16,3 +16,6 @@ uploads/
 out/
 .codegraph/
 *.tgz
+temporal-mtls/
+*.key
+*.pem

@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, lstat, mkdir, readdir, readFile, symlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const SKIP_ALWAYS = new Set(["package.overlay.json"]);
@@ -36,6 +36,26 @@ async function copyTree(from, to, templateRoot) {
 
 export async function applyOverlay(appDir, templateDir) {
   await copyTree(templateDir, appDir, templateDir);
+}
+
+export const AGENT_SKILL_DIRS = [".cursor/skills", ".claude/skills", ".agents/skills"];
+
+async function pathExists(file) {
+  try {
+    await lstat(file);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function linkAgentSkills(appDir) {
+  for (const dir of AGENT_SKILL_DIRS) {
+    const target = path.join(appDir, dir);
+    if (await pathExists(target)) continue;
+    await mkdir(path.dirname(target), { recursive: true });
+    await symlink("../skills", target, "dir");
+  }
 }
 
 export function patchNextConfig(source) {

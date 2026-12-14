@@ -1,4 +1,4 @@
-import { access } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -35,9 +35,25 @@ const required = [
   "scripts/agent-git-guard.mjs",
 ];
 
+const skills = [
+  "add-domain",
+  "add-table",
+  "add-route-handler",
+  "add-protected-route",
+  "add-upload-route",
+  "create-skill",
+];
+
 test("template contains the overlay files", async () => {
   await Promise.all(required.map((file) => access(path.join(template, file))));
   expect(required.length).toBeGreaterThan(0);
+});
+
+test("skills have frontmatter matching their folder", async () => {
+  for (const skill of skills) {
+    const source = await readFile(path.join(template, "skills", skill, "SKILL.md"), "utf8");
+    expect(source.startsWith(`---\nname: ${skill}\ndescription: `)).toBe(true);
+  }
 });
 
 test("app names are a single safe segment", () => {
